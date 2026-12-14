@@ -1,12 +1,17 @@
 import { useEffect } from 'react';
 import { About } from './components/sections/about';
 import ParticlesBackground from './components/ui/Particles';
-import bgImage from './assets/bg.jpg';
+import bgImage from './assets/studio-bg.jpg';
 import Work from './components/sections/work';
 import { Contact } from './components/sections/Contact';
 import { SmoothCursor } from './components/ui/smooth-cursor';
 import { Dock, DockIcon } from './components/ui/dock';
 import { UserIcon, BriefcaseIcon, MailIcon } from 'lucide-react';
+
+// How far the background picture is zoomed out (1 = fills the screen, smaller = more zoomed out)
+const BG_ZOOM = 0.92;
+const EDGE_FADE =
+  'linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent)';
 
 function playClickSound() {
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -34,10 +39,25 @@ function App() {
     return () => document.removeEventListener('click', handleClick);
   }, []);
   return (
-    <div
-      className="relative min-h-screen w-full bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: `url(${bgImage})` }}
-    >
+    <div className="relative min-h-screen w-full bg-[#0d0906]">
+      {/* Background: a blurred copy fills the edges, the picture sits on top slightly zoomed out */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none bg-cover bg-center scale-110"
+        style={{ backgroundImage: `url(${bgImage})`, filter: 'blur(40px) brightness(0.45)' }}
+      />
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url(${bgImage})`,
+          transform: `scale(${BG_ZOOM})`,
+          maskImage: EDGE_FADE,
+          WebkitMaskImage: EDGE_FADE,
+          maskComposite: 'intersect',
+          WebkitMaskComposite: 'source-in',
+        }}
+      />
       <ParticlesBackground />
       <SmoothCursor />
       <Dock className="fixed top-0 left-1/2 -translate-x-1/2 z-50 border-[#c49260]/20 bg-[#0d0906]/80 backdrop-blur-md !mt-3">
