@@ -172,6 +172,11 @@ const series = [
         tools: [],
         link: "https://drive.google.com/file/d/1mQ9UVfOZ6aVAiyTgdgyqkaVRxbPVwsiA/view?usp=sharing",
       },
+      {
+        title: "Bangalore Anime",
+        tools: [],
+        link: "https://drive.google.com/file/d/1J1kEhtOKuP9aMy5IHRT8-D2WGVNaLx4n/view?usp=sharing",
+      },
     ],
   },
   // add next series here
